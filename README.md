@@ -33,15 +33,19 @@ php artisan storage:link
 
 ## Hosting compartido (DEPLOY REAL — Hostinger)
 
-**Estructura en producción** (`~/domains/tecnoexit.io/`):
+**Estructura en producción** (dominio principal: `cafetosbrown.com.ar`):
 
 ```
-app/              ← Laravel completo (app, bootstrap, config, database, lang,
-                    resources, routes, storage, vendor, artisan, .env)
-public_html/      ← docroot: index.php, .htaccess, images/, storage/ (symlink),
-                    robots.txt, favicon.ico y carpetas de otros proyectos
-                    (ej. 15luana)
+~/domains/cafetosbrown.com.ar/
+├── app/            ← Laravel completo (app, bootstrap, config, database, lang,
+│                     resources, routes, storage, vendor, artisan, .env)
+└── public_html/    ← docroot: index.php, .htaccess, images/, storage/ (symlink),
+                      robots.txt, favicon.ico y carpetas de otros proyectos
+                      (ej. 15luana)
 ```
+
+> El sitio también responde si se accede vía `tecnoexit.io` mientras ese dominio
+> siga dado de alta en el panel (ambos comparten docroot).
 
 - `public_html/index.php` apunta a `__DIR__.'/../app/vendor/autoload.php'` y
   `__DIR__.'/../app/bootstrap/app.php'` (rutas ajustadas al estar la app fuera del docroot).
@@ -76,10 +80,14 @@ rutea a `index.php` y marca respuestas PHP como no-cacheables (evita 404/500
 </IfModule>
 ```
 
-**Dominios:** el sitio responde directamente en `tecnoexit.io` y
-`www.cafetosbrown.com.ar` (alias del mismo docroot). Las URLs se generan con el
-host de cada request, así que cada dominio navega "autónomo". La sesión usa
-cookies por dominio (sesiones separadas, normal).
+**Dominios:** el sitio responde directamente en `cafetosbrown.com.ar` (con y sin
+`www`) y en `tecnoexit.io` si ese dominio sigue dado de alta en el panel. Las URLs
+se generan con el host de cada request, así que cada dominio navega "autónomo".
+La sesión usa cookies por dominio (sesiones separadas, normal).
+
+> **Cuidado:** si el panel deja de tener dado de alta `tecnoexit.io` pero su DNS
+> sigue apuntando al hosting, los visitantes por ese dominio verán 403. En ese
+> caso: re-agregarlo como dominio/alias en hPanel o dar de baja su DNS.
 
 **Notas específicas de este hosting:**
 
